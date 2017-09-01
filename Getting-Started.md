@@ -68,18 +68,25 @@ Koach.listen(3000)
 Notice we registered our AppRouter component and used `Koach.listen()` to listen for incoming requests on port 3000.
 
 ### Using subcomponents
-Along with configuration properties, we can further customize a component's behaviour by passing in subcomponents.  
-**Note**
-_The component still gets to decide if and how it uses any given subcomponents._
+Along with configuration properties, a component's behaviour can be further customized by allowing its composition to be extended with subcomponents.
 
-To illustrate the power of subcomponents, we'll add a App component that is composed of the AppRouter but also allows its composition to be extended with other subcomponents.
+To illustrate the power of subcomponents, we'll add a App component which is composed of AppRouter and remains open for extension.
 ```js
 class App extends Component {
   compose() {
-    return AppRouter.spec()
-    return Module.spec()
+    return Router.spec()
       .use(AppRouter.spec())
       .use(this.config.subcomponents)
+  }
+}
+```
+
+Later on we want to reuse our App component for a different project that also responds to `/farewell` requests.
+```js
+class AppV2 extends Component {
+  compose() {
+    return App.spec()
+      .use('/farewell', Router.spec().post('/', FarewellApp.spec())
   }
 }
 ```
