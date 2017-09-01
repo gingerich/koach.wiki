@@ -1,4 +1,3 @@
-# Getting Started
 The following provides a framework overview and some simple examples to help familiarize yourself with Koach.
 
 ## Components
